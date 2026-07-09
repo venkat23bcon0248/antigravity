@@ -1,0 +1,14 @@
+{
+  "name": "harmonyai",
+  "version": "1.0.0",
+  "description": "HarmonyAI — Full-stack music streaming platform with ML recommendations and AI playlist generation",
+  "private": true,
+  "scripts": {
+    "dev": "cd server && npm run dev",
+    "start": "cd server && npm start",
+    "seed": "cd server && node src/database/seed.js",
+    "test": "node scripts/test-api.js"
+  },
+  "keywords": ["music", "streaming", "hls", "ai", "recommendations"],
+  "license": "MIT"
+}
