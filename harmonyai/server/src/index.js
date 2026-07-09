@@ -116,6 +116,12 @@ app.get('/api/artists/:id', (req, res) => {
   res.json({ ...artist, songs, albums });
 });
 
+// Global error handler
+app.use((err, req, res, next) => {
+  console.error('[ERROR]', err.message);
+  res.status(500).json({ error: err.message || 'Internal server error' });
+});
+
 // SPA fallback
 app.get('*', (req, res) => {
   res.sendFile(path.join(clientDir, 'index.html'));

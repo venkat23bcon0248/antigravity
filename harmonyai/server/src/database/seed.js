@@ -173,11 +173,10 @@ async function seed() {
 
   saveDb();
   console.log('[SEED] Seeding complete!');
-  closeDb();
 }
 
 if (require.main === module) {
-  seed().catch(err => { console.error('[SEED] Error:', err); process.exit(1); });
+  seed().then(() => closeDb()).catch(err => { console.error('[SEED] Error:', err); process.exit(1); });
 }
 
 module.exports = { seed };
